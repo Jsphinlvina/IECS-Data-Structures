@@ -1,0 +1,29 @@
+Kode uji untuk "Catatan Tutor Struktur Data Bab 3"
+Semua file sudah dikompilasi dan dijalankan, dan hasilnya dipakai di catatan.
+
+Cara kompilasi dan menjalankan (gcc):
+
+  gcc stack.c  -o stack  && ./stack          Bab 1: stack dengan array (add, delete)
+  gcc queue.c  -o queue  && ./queue          Bab 2: queue linear dan masalah "penuh palsu"
+  gcc cqueue.c -o cqueue && ./cqueue         Bab 2: circular queue
+
+  gcc maze.c -o maze && ./maze               Bab 3: labirin dari slide (11 x 15)
+  ./maze t                                   jejak langkah demi langkah (POP dan PUSH)
+  gcc -DSMALL maze.c -o maze_kecil && ./maze_kecil t
+                                             labirin kecil 4 x 4 (bagian 3.7 di catatan)
+
+  gcc postfix.c -o postfix && ./postfix "62/3-42*+"
+                                             Bab 4: evaluasi ekspresi postfix
+  gcc postfix_trace.c -o postfix_trace && ./postfix_trace "123*+43-*"
+                                             Soal 9 (quiz): evaluasi postfix + isi stack tiap langkah
+  gcc in2post.c -o in2post && ./in2post "a/b-c+d*e-a*c"
+                                             Bab 4: infix ke postfix (isp dan icp)
+  gcc -w prec.c -o prec && ./prec            Bab 4: bukti prioritas operator di C
+                                             (-w menyembunyikan peringatan yang disengaja)
+
+Catatan:
+- Ukuran array (MAX_STACK_SIZE dan MAX_QUEUE_SIZE) di stack.c dan queue.c sengaja
+  diperkecil (5 dan 4) supaya kondisi "penuh" mudah dilihat. Di slide nilainya 100.
+- Pada postfix.c dan in2post.c, tanda akhir ekspresi adalah '\0', bukan spasi seperti
+  di slide, supaya ekspresi tidak terpotong. Tulis ekspresi tanpa spasi.
+- Di Windows (cmd), pakai tanda kutip ganda untuk ekspresi, seperti contoh di atas.
